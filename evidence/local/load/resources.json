@@ -1,0 +1,686 @@
+[
+  {
+    "at_unix": 1794391581.491597,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391582.496263,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391583.5007339,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391584.509946,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391585.515531,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391586.5212128,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391587.527262,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391588.531349,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391589.532602,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391590.538419,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391591.543782,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391592.546049,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391593.550823,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391594.5563421,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391595.5608299,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391596.566155,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391597.571769,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391598.57702,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391599.581505,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391600.5848231,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391601.5892549,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391602.595152,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391603.59828,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391604.603669,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391605.609031,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391606.610253,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391607.6159801,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391608.621748,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391609.627444,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391610.633224,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391611.6388469,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391612.6445818,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391613.648963,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391614.649886,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391615.651465,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391616.654939,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391617.657387,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391618.661099,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391619.665953,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391620.671676,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391621.674453,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391622.676053,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391623.679608,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391624.685097,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391625.686768,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391626.688525,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391627.6914968,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391628.692798,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391629.6986828,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391630.704013,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391631.7045891,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391632.710092,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391633.716585,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391634.7214808,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391635.7252638,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391636.729759,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391637.735175,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391638.740938,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391639.746281,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391640.7518048,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391641.7570891,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391642.762341,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391643.765768,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391644.771211,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391645.775058,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391646.780679,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391647.7830029,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391648.784769,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391649.79043,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391650.795727,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391651.7991302,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391652.8057332,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391653.811253,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391654.813341,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391655.8192189,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391656.821171,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391657.8267899,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391658.832169,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391659.8341398,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391660.8351018,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391661.8406231,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391662.844268,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391663.844841,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391664.850189,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391665.853937,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391666.855368,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391667.8606899,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391668.8622332,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391669.8677351,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391670.872937,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391671.878201,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391672.880499,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391673.884903,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391674.891057,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391675.8974211,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391676.901524,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391677.906472,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391678.9080179,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391679.913641,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391680.917821,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391681.921418,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391682.924327,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391683.926862,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391684.93239,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391685.9343302,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391686.940497,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391687.9457479,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391688.951606,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391689.954981,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391690.960418,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391691.9616158,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391692.9672,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391693.970004,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391694.9755242,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391695.976982,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391696.977824,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391697.979027,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391698.9844701,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391699.990187,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391700.995789,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391702.001673,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391703.007313,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391704.012746,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391705.014483,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391706.019315,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391707.025725,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391708.0313191,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391709.0329542,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391710.038149,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391711.041347,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391712.042591,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391713.0473118,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391714.052898,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391715.054455,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391716.0602298,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391717.067043,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391718.0682812,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391719.070802,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391720.074882,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391721.079883,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391722.0855198,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391723.090647,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391724.094039,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391725.105767,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391726.1083891,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391727.113118,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391728.119384,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391729.1246889,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391730.12741,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391731.128577,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391732.134829,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391733.1393752,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391734.147469,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391735.1486,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391736.154529,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391737.158266,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391738.161067,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391739.1664991,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391740.1752892,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391741.1812758,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391742.1861608,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391743.190432,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391744.1933172,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391745.19792,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391746.2033238,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391747.2043798,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391748.209993,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391749.2126799,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391750.2183208,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391751.220149,
+    "telemetry_unavailable": "PermissionError"
+  },
+  {
+    "at_unix": 1794391752.224991,
+    "telemetry_unavailable": "PermissionError"
+  }
+]

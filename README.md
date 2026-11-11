@@ -2,7 +2,7 @@
 
 A self-contained fictional lab for testing workshop booking and digital-resource access. Its acceptance rules, fixtures, names, copy, topics and integrations are synthetic. It contains no source requirements, customer data or production implementation from an employer.
 
-The useful review path is **risk → rule → oracle → evidence**: start with [lab rules](docs/lab-rules.md), [retry/concurrency tests](tests/api/test_resilience.py), [SQL rollback checks](tests/integration/test_database.py) and [verification](docs/verification.md).
+The useful review path is **risk → rule → oracle → evidence**: start with [lab rules](docs/lab-rules.md), [retry/concurrency tests](tests/api/test_resilience.py), [SQL rollback checks](tests/integration/test_database.py) and [verification](docs/verification.md). A short [case study](docs/case-study.md) explains the failure oracles and an actual CI correction.
 
 ## Run
 
@@ -45,7 +45,7 @@ Payment, media, attendee-profile persistence and provider delivery are simulatio
 
 The workflows run fast checks, Chromium, focused Firefox/WebKit, three independent UI stability runs and a functional load smoke. Longer Locust profiles run manually or nightly. Actions are pinned to verified commits; Python packages use an exact version resolution.
 
-[Verification](docs/verification.md) records what actually ran. A macOS browser-launch limitation is disclosed until GitHub browser results replace it. No successful run is inferred from a prepared workflow.
+[Successful GitHub run](https://github.com/dorozhinskayaqa/learnova-qa-portfolio/actions/runs/43000402926): 219 fast checks, 274 Chromium checks, 4 Firefox/WebKit checks and 86 checks in each of three independent repeats. The functional load smoke also passed. [Verification](docs/verification.md) records the tested commit, retained XMLs, local load measurements and limitations.
 
 Useful commands:
 

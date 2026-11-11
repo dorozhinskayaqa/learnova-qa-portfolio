@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-11",
+  "ci_run": "https://github.com/dorozhinskayaqa/learnova-qa-portfolio/actions/runs/43000402926",
+  "ci_tested_commit": "dd3c510adaedbf52e95b5d7b17e04aeade039ec4",
+  "inventory": {
+    "total": 493,
+    "counts": {
+      "api": 96,
+      "integration": 12,
+      "ui": 23,
+      "ui/online": 133,
+      "ui/seminar": 118,
+      "unit": 111
+    },
+    "node_id_sha256": "3f5c54e01c1ad5006367eaeb81e7e05adfe1a30a347a91708f4498054725fe87"
+  },
+  "local_fast": {
+    "passed": 219,
+    "workers": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "selected_mutations_detected": 3,
+  "load": {
+    "smoke": {
+      "measured_requests": 102,
+      "failures": 0,
+      "minimum_samples_per_endpoint": 2,
+      "p95_by_endpoint_ms": {
+        "POST /api/checkout": 7,
+        "GET /catalog/in-person": 16,
+        "POST /api/leads": 9,
+        "GET /seminars/[id]": 18,
+        "POST /api/online/[id]/access": 19,
+        "GET /catalog/online": 20,
+        "GET /online/[id]": 16,
+        "POST /api/seminars/[id]/register": 13,
+        "POST /api/wishlist": 10
+      },
+      "gate": "functional_smoke",
+      "status": "passed",
+      "first_resource_sample_utc": "2026-11-11T10:05:49.684537+00:00",
+      "last_resource_sample_utc": "2026-11-11T10:06:19.874512+00:00",
+      "resource_measurements_available": false,
+      "source_manifest_matches_delivered_files": true
+    },
+    "load": {
+      "measured_requests": 3473,
+      "failures": 0,
+      "minimum_samples_per_endpoint": 37,
+      "p95_by_endpoint_ms": {
+        "GET /seminars/[id]": 12,
+        "GET /catalog/in-person": 13,
+        "POST /api/leads": 21,
+        "POST /api/seminars/[id]/register": 12,
+        "GET /online/[id]": 13,
+        "GET /catalog/online": 13,
+        "POST /api/wishlist": 19,
+        "POST /api/checkout": 19,
+        "POST /api/online/[id]/access": 15
+      },
+      "gate": "demo_slo",
+      "status": "passed",
+      "first_resource_sample_utc": "2026-11-11T10:06:21.491597+00:00",
+      "last_resource_sample_utc": "2026-11-11T10:09:12.224991+00:00",
+      "resource_measurements_available": false,
+      "source_manifest_matches_delivered_files": true
+    }
+  }
+}

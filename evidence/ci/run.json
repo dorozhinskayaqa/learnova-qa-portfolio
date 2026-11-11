@@ -1,0 +1,92 @@
+{
+  "run_id": 43000402926,
+  "tested_commit": "dd3c510adaedbf52e95b5d7b17e04aeade039ec4",
+  "url": "https://github.com/dorozhinskayaqa/learnova-qa-portfolio/actions/runs/43000402926",
+  "jobs": [
+    {
+      "id": 130454816669,
+      "name": "unit, API, SQL transactions and contracts",
+      "conclusion": "success",
+      "summary": [
+        "Checked 493 collected cases, trace links and source-reference boundaries.",
+        "============================= 219 passed in 5.38s =============================="
+      ]
+    },
+    {
+      "id": 130455038164,
+      "name": "functional load smoke; no latency claim",
+      "conclusion": "success",
+      "summary": [
+        "smoke: exit 0; artifacts in reports/smoke"
+      ]
+    },
+    {
+      "id": 130455038165,
+      "name": "three independent runs of timer and resilience scenarios",
+      "conclusion": "success",
+      "summary": [
+        "============================= 86 passed in 39.60s ==============================",
+        "============================= 86 passed in 38.80s ==============================",
+        "============================= 86 passed in 37.96s =============================="
+      ]
+    },
+    {
+      "id": 130455038189,
+      "name": "focused Firefox and WebKit compatibility",
+      "conclusion": "success",
+      "summary": [
+        "============================== 4 passed in 6.58s ==============================="
+      ]
+    },
+    {
+      "id": 130455038354,
+      "name": "Chromium desktop and Pixel 7 emulation",
+      "conclusion": "success",
+      "summary": [
+        "======================== 274 passed in 79.56s (0:01:19) ========================"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 13846600118,
+      "name": "chromium-results",
+      "size_in_bytes": 5018,
+      "digest": "sha256:06a5de17ca0e295373e5b4ed8c7bea00b758ed40608e17d5b6ada2e9416ef8be",
+      "created_at": "2026-11-11T10:06:10Z",
+      "expires_at": "2026-11-25T10:06:09Z"
+    },
+    {
+      "id": 13846031594,
+      "name": "load-smoke",
+      "size_in_bytes": 319178,
+      "digest": "sha256:d36ea5bb6020e3ad53cf4183dc1b4765b6f9e40488df6fd857d08793e19e7979",
+      "created_at": "2026-11-11T10:05:00Z",
+      "expires_at": "2026-11-25T10:04:59Z"
+    },
+    {
+      "id": 13845852702,
+      "name": "compatibility-results",
+      "size_in_bytes": 489,
+      "digest": "sha256:0d19de381d48df027742b9461297f5d6b5258d60c3de8944353035a09ebafcb9",
+      "created_at": "2026-11-11T10:05:17Z",
+      "expires_at": "2026-11-25T10:05:16Z"
+    },
+    {
+      "id": 13845703413,
+      "name": "stability-results",
+      "size_in_bytes": 5116,
+      "digest": "sha256:47f6998d3f1213e510b07c6d9a31497be4a9095ed3ecf605b3dcbfc047194074",
+      "created_at": "2026-11-11T10:06:50Z",
+      "expires_at": "2026-11-25T10:06:49Z"
+    },
+    {
+      "id": 13845593276,
+      "name": "fast-results",
+      "size_in_bytes": 3841,
+      "digest": "sha256:e3a202b69bb0a0543a60fbaef1da68d8850043abf84313d8a2083806efa89a2c",
+      "created_at": "2026-11-11T10:04:10Z",
+      "expires_at": "2026-11-25T10:04:09Z"
+    }
+  ]
+}

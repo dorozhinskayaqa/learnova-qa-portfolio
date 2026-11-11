@@ -1,0 +1,29 @@
+{
+  "scope": "three selected regressions; no global mutation score",
+  "results": [
+    {
+      "mutant": "numeric-zero-filter",
+      "test": "tests/unit/test_attributes_and_credits.py::test_tariff_attribute_filter_distinguishes_zero_from_boolean",
+      "baseline_exit": 0,
+      "mutant_exit": 1,
+      "detected": true,
+      "summary": "2 failed, 19 passed in 0.05s"
+    },
+    {
+      "mutant": "duplicate-credit-charge",
+      "test": "tests/api/test_resilience.py::test_repeated_credit_request_is_idempotent",
+      "baseline_exit": 0,
+      "mutant_exit": 1,
+      "detected": true,
+      "summary": "1 failed in 0.55s"
+    },
+    {
+      "mutant": "trial-never-expires",
+      "test": "tests/api/test_resilience.py::test_free_trial_boundary_uses_server_clock",
+      "baseline_exit": 0,
+      "mutant_exit": 1,
+      "detected": true,
+      "summary": "4 failed, 2 passed in 0.62s"
+    }
+  ]
+}

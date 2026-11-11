@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Usage: load/run_load.sh [smoke|load|stress|spike|soak|breakpoint] [host]
 # Runs one load profile headless and writes HTML + CSV reports to reports/<profile>/.
-# Exit code 0 = gate passed, 1 = gate failed or insufficient samples (see load/sla.py).
+# Exit codes: 0 = passed, 1 = violation, 2 = insufficient samples (see load/sla.py).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PROFILE="${1:-smoke}"

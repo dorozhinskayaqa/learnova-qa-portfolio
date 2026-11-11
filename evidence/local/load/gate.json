@@ -1,0 +1,81 @@
+{
+  "profile": "load",
+  "gate": "demo_slo",
+  "assessment": {
+    "status": "passed",
+    "violations": [],
+    "insufficient": []
+  },
+  "records": [
+    {
+      "method": "POST",
+      "name": "[setup] seed session",
+      "requests": 61,
+      "failures": 0,
+      "p95_ms": 110
+    },
+    {
+      "method": "GET",
+      "name": "/seminars/[id]",
+      "requests": 1129,
+      "failures": 0,
+      "p95_ms": 12
+    },
+    {
+      "method": "GET",
+      "name": "/catalog/in-person",
+      "requests": 551,
+      "failures": 0,
+      "p95_ms": 13
+    },
+    {
+      "method": "POST",
+      "name": "/api/leads",
+      "requests": 37,
+      "failures": 0,
+      "p95_ms": 21
+    },
+    {
+      "method": "POST",
+      "name": "/api/seminars/[id]/register",
+      "requests": 188,
+      "failures": 0,
+      "p95_ms": 12
+    },
+    {
+      "method": "GET",
+      "name": "/online/[id]",
+      "requests": 810,
+      "failures": 0,
+      "p95_ms": 13
+    },
+    {
+      "method": "GET",
+      "name": "/catalog/online",
+      "requests": 391,
+      "failures": 0,
+      "p95_ms": 13
+    },
+    {
+      "method": "POST",
+      "name": "/api/wishlist",
+      "requests": 178,
+      "failures": 0,
+      "p95_ms": 19
+    },
+    {
+      "method": "POST",
+      "name": "/api/checkout",
+      "requests": 90,
+      "failures": 0,
+      "p95_ms": 19
+    },
+    {
+      "method": "POST",
+      "name": "/api/online/[id]/access",
+      "requests": 99,
+      "failures": 0,
+      "p95_ms": 15
+    }
+  ]
+}

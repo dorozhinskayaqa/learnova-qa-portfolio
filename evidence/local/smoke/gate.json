@@ -1,0 +1,81 @@
+{
+  "profile": "smoke",
+  "gate": "functional_smoke",
+  "assessment": {
+    "status": "passed",
+    "violations": [],
+    "insufficient": []
+  },
+  "records": [
+    {
+      "method": "POST",
+      "name": "[setup] seed session",
+      "requests": 5,
+      "failures": 0,
+      "p95_ms": 12
+    },
+    {
+      "method": "POST",
+      "name": "/api/checkout",
+      "requests": 3,
+      "failures": 0,
+      "p95_ms": 7
+    },
+    {
+      "method": "GET",
+      "name": "/catalog/in-person",
+      "requests": 19,
+      "failures": 0,
+      "p95_ms": 16
+    },
+    {
+      "method": "POST",
+      "name": "/api/leads",
+      "requests": 2,
+      "failures": 0,
+      "p95_ms": 9
+    },
+    {
+      "method": "GET",
+      "name": "/seminars/[id]",
+      "requests": 31,
+      "failures": 0,
+      "p95_ms": 18
+    },
+    {
+      "method": "POST",
+      "name": "/api/online/[id]/access",
+      "requests": 2,
+      "failures": 0,
+      "p95_ms": 19
+    },
+    {
+      "method": "GET",
+      "name": "/catalog/online",
+      "requests": 11,
+      "failures": 0,
+      "p95_ms": 20
+    },
+    {
+      "method": "GET",
+      "name": "/online/[id]",
+      "requests": 19,
+      "failures": 0,
+      "p95_ms": 16
+    },
+    {
+      "method": "POST",
+      "name": "/api/seminars/[id]/register",
+      "requests": 6,
+      "failures": 0,
+      "p95_ms": 13
+    },
+    {
+      "method": "POST",
+      "name": "/api/wishlist",
+      "requests": 9,
+      "failures": 0,
+      "p95_ms": 10
+    }
+  ]
+}
