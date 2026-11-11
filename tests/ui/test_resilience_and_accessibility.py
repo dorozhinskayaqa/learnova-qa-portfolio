@@ -101,7 +101,7 @@ def test_pinned_checkout_preserves_quantity_and_option(mobile: Page, scenario):
     pdp.options_popup.get_by_role("button", name="Buy now").click()
     expect(CheckoutPage(mobile).total).to_have_text("Total: €2,400")
     query = parse_qs(urlparse(mobile.url).query)
-    assert query == {"item": ["seminar:sem-1"], "qty": ['archived_content'], "option": ["plus"]}
+    assert query == {"item": ["seminar:sem-1"], "qty": ["3"], "option": ["plus"]}
 
 
 @pytest.mark.resilience

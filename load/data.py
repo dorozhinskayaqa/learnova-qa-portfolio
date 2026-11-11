@@ -41,7 +41,7 @@ def visitor() -> dict:
 
 
 def member() -> dict:
-    sub = subscription(balance="unlimited", topics=["analytics", "design", "writing"])
+    sub = subscription(balance="unlimited", topics=sorted({s["category"] for s in _seminars()}))
     return Scenario(user=user(subscription=sub), seminars=_seminars(), online=_online()).to_json()
 
 

@@ -37,7 +37,7 @@ Reviewer routes: `/demo?scenario=member`, `/demo?scenario=app`, `/demo?scenario=
 | Performance methodology | Separate functional smoke, latency gate and explicit insufficient-data status |
 | Regression sensitivity | [Three selected mutation experiments](scripts/mutation_smoke.py), not a global mutation score |
 
-The inventory contains **490 parametrized test instances**: 108 unit, 96 API, 12 integration and 274 UI-layer checks. Two UI table guards do not launch a browser. These counts are not a requirement-coverage percentage. [Inventory](docs/test-inventory.json) and trace links are validated against collection.
+The inventory contains **493 parametrized test instances**: 111 unit, 96 API, 12 integration and 274 UI-layer checks. Two UI table guards do not launch a browser. These counts are not a requirement-coverage percentage. [Inventory](docs/test-inventory.json) and trace links are validated against collection.
 
 Payment, media, attendee-profile persistence and provider delivery are simulations. SQLite storage/transactions are real. App-specific purchase rules are simulated in web pages, not an installed/offline application. Production authentication, tax, real FX and distributed capacity are out of scope. [Scope and decisions](docs/strategy.md) explain the limits.
 

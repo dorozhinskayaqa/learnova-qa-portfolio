@@ -49,12 +49,22 @@
 {% macro description() -%}
 <section class="description" aria-label="About">
   <h2>About this program</h2>
-  <p>This is placeholder content of a fictional demo platform. It exists so that the page is long enough to scroll on mobile and the pinned control can be tested.</p>
+  <p>Turn a collection of observations into a report that helps a team decide what to do next. Work through a small practice dataset, compare possible explanations, and present the evidence behind your recommendation.</p>
   <h3>What you will learn</h3>
-  <ul><li>Structuring a complex topic into clear steps</li><li>Hands-on practice with real-life style exercises</li><li>Reviewing results with peers and the instructor</li></ul>
+  <ul><li>Choose a question that can be answered with evidence</li><li>Check assumptions before interpreting a result</li><li>Explain findings with clear tables and charts</li></ul>
   <h3>Program</h3>
-  {% for d in range(1, 9) %}<p><b>Module {{ d }}.</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>{% endfor %}
+  {% set modules = [
+    ('Frame the question', 'Describe the decision your report will support. Identify the audience, the available evidence and the limits of the question before choosing a method.'),
+    ('Inspect the inputs', 'Read the practice dataset and its field descriptions. Look for missing values, inconsistent units and observations that need a closer explanation.'),
+    ('Build a comparison', 'Choose a useful baseline and compare like with like. Explain which differences matter to the question and which may be caused by the way the data was collected.'),
+    ('Explore alternatives', 'Write down more than one explanation for a surprising result. Plan a small follow-up check that could distinguish between those explanations.'),
+    ('Make the chart readable', 'Select a chart that fits the comparison. Add clear labels and units, then check that the scale communicates the result without exaggerating it.'),
+    ('Describe uncertainty', 'Separate observations from assumptions. State what the dataset cannot tell you and identify the additional evidence that would change your conclusion.'),
+    ('Review with a partner', 'Exchange draft reports and ask a partner to trace each conclusion back to its evidence. Revise unclear claims and resolve conflicting interpretations.'),
+    ('Present the recommendation', 'Prepare a short report with a decision, supporting evidence and a practical next step. Finish with a discussion of how you would check the outcome.')
+  ] %}
+  {% for title, detail in modules %}<p><b>Module {{ loop.index }}. {{ title }}.</b> {{ detail }}</p>{% endfor %}
   <h3>Instructor</h3>
-  <p>An experienced practitioner (fictional persona) with many years of teaching.</p>
+  <p>Alex Vale guides the practice sessions and peer reviews. The course uses a fictional instructor and training dataset.</p>
 </section>
 {%- endmacro %}

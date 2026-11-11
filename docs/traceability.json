@@ -1,200 +1,224 @@
 [
   {
     "id": "LAB-01",
-    "requirement": "contract",
+    "requirement": "Blocked booking states",
+    "rule": "Retired/full status overrides ownership and Pass eligibility.",
     "basis": "Synthetic lab rule",
+    "section": "Workshop booking",
+    "technique": "Boundary/state priority",
     "coverage": "partial",
     "tests": [
-      "tests/api/test_contract.py"
+      "tests/unit/test_case_resolvers.py::test_sold_out_has_priority_over_access",
+      "tests/unit/test_case_resolvers.py::test_archived_has_priority_over_everything",
+      "tests/api/test_resilience.py::test_unavailable_checkout_item_changes_nothing",
+      "tests/ui/seminar/test_controls.py"
     ]
   },
   {
     "id": "LAB-02",
-    "requirement": "online access and checkout api",
+    "requirement": "Pass and ticket eligibility",
+    "rule": "Topic, balance, status and the selected ticket determine the allowed route.",
     "basis": "Synthetic lab rule",
+    "section": "Workshop booking",
+    "technique": "Decision tables; negative partitions",
     "coverage": "partial",
     "tests": [
-      "tests/api/test_online_access_and_checkout_api.py"
+      "tests/api/test_seminar_registration_api.py",
+      "tests/api/test_resilience.py::test_membership_only_covers_included_option",
+      "tests/ui/seminar/test_attendance_options.py",
+      "tests/ui/seminar/test_price_block_cases.py"
     ]
   },
   {
     "id": "LAB-03",
-    "requirement": "resilience",
+    "requirement": "Reservation side effects",
+    "rule": "One successful reservation creates one ticket/grant/outbox pair and one debit; retry changes nothing.",
     "basis": "Synthetic lab rule",
+    "section": "Workshop booking",
+    "technique": "State transition; concurrent requests",
     "coverage": "partial",
     "tests": [
-      "tests/api/test_resilience.py"
+      "tests/api/test_seminar_registration_api.py::test_second_registration_is_rejected_and_charges_nothing",
+      "tests/api/test_resilience.py::test_concurrent_registration_has_one_charge_and_one_set_of_side_effects",
+      "tests/ui/seminar/test_registration_with_membership.py"
     ]
   },
   {
     "id": "LAB-04",
-    "requirement": "seminar registration api",
+    "requirement": "Quantity validation",
+    "rule": "Only integer quantities 1\u201310 are accepted; rejected requests preserve all business state.",
     "basis": "Synthetic lab rule",
+    "section": "Workshop booking",
+    "technique": "Equivalence partitions; boundaries; type confusion",
     "coverage": "partial",
     "tests": [
-      "tests/api/test_seminar_registration_api.py"
+      "tests/api/test_resilience.py::test_invalid_ticket_quantity_changes_nothing",
+      "tests/api/test_resilience.py::test_ticket_quantity_is_consistent_in_order_and_access"
     ]
   },
   {
     "id": "LAB-05",
-    "requirement": "wishlist and leads api",
+    "requirement": "Checkout retry identity",
+    "rule": "Same key/body replays the order; a changed body conflicts; lost responses do not duplicate purchases.",
     "basis": "Synthetic lab rule",
+    "section": "API and storage invariants",
+    "technique": "Concurrent requests; fault injection",
     "coverage": "partial",
     "tests": [
-      "tests/api/test_wishlist_and_leads_api.py"
+      "tests/api/test_resilience.py::test_checkout_key_replay_preserves_order_and_changed_payload_conflicts",
+      "tests/api/test_resilience.py::test_concurrent_checkout_replay_commits_one_order",
+      "tests/ui/test_resilience_and_accessibility.py::test_lost_checkout_response_retry_does_not_duplicate_order"
     ]
   },
   {
     "id": "LAB-06",
-    "requirement": "database",
+    "requirement": "Resource entitlement boundaries",
+    "rule": "Charge only missing sessions; a selected free session cannot unlock its siblings or parent series.",
     "basis": "Synthetic lab rule",
+    "section": "Digital resources",
+    "technique": "Set differences; isolation; concurrency",
+    "coverage": "partial",
+    "tests": [
+      "tests/unit/test_attributes_and_credits.py::test_only_missing_lessons_require_credits",
+      "tests/api/test_resilience.py::test_credit_boundary_matches_missing_lesson_count",
+      "tests/api/test_resilience.py::test_concurrent_credit_requests_charge_once",
+      "tests/api/test_resilience.py::test_free_member_session_preserves_context_without_unlocking_siblings",
+      "tests/api/test_resilience.py::test_autoplay_parameter_alone_does_not_grant_or_play_locked_lesson"
+    ]
+  },
+  {
+    "id": "LAB-07",
+    "requirement": "48-hour preview",
+    "rule": "Access exists before T0+48h and ends exactly at that boundary; active Pass overrides ended-preview messaging.",
+    "basis": "Synthetic lab rule",
+    "section": "Digital resources",
+    "technique": "Three-point UTC boundary",
+    "coverage": "partial",
+    "tests": [
+      "tests/api/test_resilience.py::test_free_trial_boundary_uses_server_clock",
+      "tests/api/test_resilience.py::test_membership_supersedes_expired_free_invitation",
+      "tests/ui/online/test_online_behaviors.py"
+    ]
+  },
+  {
+    "id": "LAB-08",
+    "requirement": "Price, reward and display semantics",
+    "rule": "Half-up rounding, greater discount, 3% rewards and false/null versus numeric zero are explicit.",
+    "basis": "Synthetic lab rule",
+    "section": "Price and presentation decisions",
+    "technique": "Boundary values; truth-table partitions",
+    "coverage": "partial",
+    "tests": [
+      "tests/unit/test_pricing.py",
+      "tests/unit/test_attributes_and_credits.py::test_tariff_attribute_filter_distinguishes_zero_from_boolean",
+      "tests/ui/seminar/test_price_block_tabs.py",
+      "tests/ui/test_resilience_and_accessibility.py::test_promotion_expiry_refreshes_price_with_server_clock"
+    ]
+  },
+  {
+    "id": "LAB-09",
+    "requirement": "Independent UI state oracles",
+    "rule": "Semantic state tables define the expected action and destination without calling production resolvers.",
+    "basis": "Synthetic lab rule",
+    "section": "Price and presentation decisions",
+    "technique": "Independent decision table",
+    "coverage": "partial",
+    "tests": [
+      "tests/unit/test_case_resolvers.py",
+      "tests/ui/online/test_online_cases.py",
+      "tests/ui/seminar/test_product_card.py"
+    ]
+  },
+  {
+    "id": "LAB-10",
+    "requirement": "Pinned and selected context",
+    "rule": "The pinned action follows the active control and retains option/quantity; owned content has no purchase urgency.",
+    "basis": "Synthetic lab rule",
+    "section": "Price and presentation decisions",
+    "technique": "Viewport transitions; context preservation",
+    "coverage": "partial",
+    "tests": [
+      "tests/ui/seminar/test_pinned_control.py",
+      "tests/ui/online/test_online_pinned.py",
+      "tests/ui/test_resilience_and_accessibility.py::test_pinned_checkout_preserves_quantity_and_option",
+      "tests/ui/test_resilience_and_accessibility.py::test_owned_content_does_not_show_purchase_countdown"
+    ]
+  },
+  {
+    "id": "LAB-11",
+    "requirement": "Keyboard interactions",
+    "rule": "Modal focus wraps and returns; tab keys activate the matching panel.",
+    "basis": "Synthetic lab rule",
+    "section": "Price and presentation decisions",
+    "technique": "Keyboard navigation; focus state",
+    "coverage": "partial",
+    "tests": [
+      "tests/ui/test_resilience_and_accessibility.py::test_modal_focus_is_contained_and_escape_restores_trigger",
+      "tests/ui/test_resilience_and_accessibility.py::test_tabs_support_arrow_keys_and_panel_visibility"
+    ]
+  },
+  {
+    "id": "LAB-12",
+    "requirement": "Identity and debug boundary",
+    "rule": "Identities are isolated; anonymous writes are 401; debug routes require explicit opt-in.",
+    "basis": "Synthetic lab rule",
+    "section": "API and storage invariants",
+    "technique": "Cross-identity negative tests; configuration partitions",
+    "coverage": "partial",
+    "tests": [
+      "tests/api/test_resilience.py::test_sessions_are_isolated_even_with_identical_catalog_ids",
+      "tests/api/test_resilience.py::test_write_endpoints_require_session",
+      "tests/integration/test_database.py::test_test_api_requires_explicit_opt_in"
+    ]
+  },
+  {
+    "id": "LAB-13",
+    "requirement": "SQL atomicity and retention",
+    "rule": "Failure rolls back the complete ledger; constraints, reopening and cross-app access preserve invariants.",
+    "basis": "Synthetic lab rule",
+    "section": "API and storage invariants",
+    "technique": "SQL trigger injection; constraints; persistence",
     "coverage": "partial",
     "tests": [
       "tests/integration/test_database.py"
     ]
   },
   {
-    "id": "LAB-07",
-    "requirement": "load gate",
-    "basis": "Synthetic lab rule",
-    "coverage": "partial",
-    "tests": [
-      "tests/integration/test_load_gate.py"
-    ]
-  },
-  {
-    "id": "LAB-08",
-    "requirement": "online behaviors",
-    "basis": "Synthetic lab rule",
-    "coverage": "partial",
-    "tests": [
-      "tests/ui/online/test_online_behaviors.py"
-    ]
-  },
-  {
-    "id": "LAB-09",
-    "requirement": "online cases",
-    "basis": "Synthetic lab rule",
-    "coverage": "partial",
-    "tests": [
-      "tests/ui/online/test_online_cases.py"
-    ]
-  },
-  {
-    "id": "LAB-10",
-    "requirement": "online pinned",
-    "basis": "Synthetic lab rule",
-    "coverage": "partial",
-    "tests": [
-      "tests/ui/online/test_online_pinned.py"
-    ]
-  },
-  {
-    "id": "LAB-11",
-    "requirement": "attendance options",
-    "basis": "Synthetic lab rule",
-    "coverage": "partial",
-    "tests": [
-      "tests/ui/seminar/test_attendance_options.py"
-    ]
-  },
-  {
-    "id": "LAB-12",
-    "requirement": "controls",
-    "basis": "Synthetic lab rule",
-    "coverage": "partial",
-    "tests": [
-      "tests/ui/seminar/test_controls.py"
-    ]
-  },
-  {
-    "id": "LAB-13",
-    "requirement": "pinned control",
-    "basis": "Synthetic lab rule",
-    "coverage": "partial",
-    "tests": [
-      "tests/ui/seminar/test_pinned_control.py"
-    ]
-  },
-  {
     "id": "LAB-14",
-    "requirement": "price block cases",
+    "requirement": "Response contract",
+    "rule": "Selected successful and error bodies satisfy independently declared JSON schemas.",
     "basis": "Synthetic lab rule",
+    "section": "API and storage invariants",
+    "technique": "Schema validation",
     "coverage": "partial",
     "tests": [
-      "tests/ui/seminar/test_price_block_cases.py"
+      "tests/api/test_contract.py"
     ]
   },
   {
     "id": "LAB-15",
-    "requirement": "price block tabs",
+    "requirement": "Saved items and lead validation",
+    "rule": "Saved items are unique and lead input is validated before recording a local intent.",
     "basis": "Synthetic lab rule",
+    "section": "Price and presentation decisions",
+    "technique": "Idempotence; input partitions",
     "coverage": "partial",
     "tests": [
-      "tests/ui/seminar/test_price_block_tabs.py"
+      "tests/api/test_wishlist_and_leads_api.py"
     ]
   },
   {
     "id": "LAB-16",
-    "requirement": "product card",
+    "requirement": "Load experiment integrity",
+    "rule": "All required endpoints are sampled; setup failures fail the run; insufficient samples cannot pass a latency gate.",
     "basis": "Synthetic lab rule",
+    "section": "Observability",
+    "technique": "Threshold boundaries; subprocess exit checks; fixture invariants",
     "coverage": "partial",
     "tests": [
-      "tests/ui/seminar/test_product_card.py"
-    ]
-  },
-  {
-    "id": "LAB-17",
-    "requirement": "registration with membership",
-    "basis": "Synthetic lab rule",
-    "coverage": "partial",
-    "tests": [
-      "tests/ui/seminar/test_registration_with_membership.py"
-    ]
-  },
-  {
-    "id": "LAB-18",
-    "requirement": "resilience and accessibility",
-    "basis": "Synthetic lab rule",
-    "coverage": "partial",
-    "tests": [
-      "tests/ui/test_resilience_and_accessibility.py"
-    ]
-  },
-  {
-    "id": "LAB-19",
-    "requirement": "attributes and credits",
-    "basis": "Synthetic lab rule",
-    "coverage": "partial",
-    "tests": [
-      "tests/unit/test_attributes_and_credits.py"
-    ]
-  },
-  {
-    "id": "LAB-20",
-    "requirement": "case resolvers",
-    "basis": "Synthetic lab rule",
-    "coverage": "partial",
-    "tests": [
-      "tests/unit/test_case_resolvers.py"
-    ]
-  },
-  {
-    "id": "LAB-21",
-    "requirement": "load sla",
-    "basis": "Synthetic lab rule",
-    "coverage": "partial",
-    "tests": [
-      "tests/unit/test_load_sla.py"
-    ]
-  },
-  {
-    "id": "LAB-22",
-    "requirement": "pricing",
-    "basis": "Synthetic lab rule",
-    "coverage": "partial",
-    "tests": [
-      "tests/unit/test_pricing.py"
+      "tests/unit/test_load_sla.py",
+      "tests/unit/test_workload_data.py",
+      "tests/integration/test_load_gate.py"
     ]
   }
 ]
