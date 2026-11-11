@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}In-person learning{% endblock %}
+{% block bodyattrs %}data-page="catalog-in-person"{% endblock %}
+{% block content %}
+<h1>In-person learning</h1>
+{% if category %}<p class="filter" data-testid="active-filter">Category: {{ category }}</p>{% endif %}
+<div class="grid">
+  {% for it in items %}
+  <article class="card" data-testid="product-card" aria-label="{{ it.seminar.title }}">
+    <p class="eyebrow">{{ it.seminar.city }} · {{ it.seminar.date }}</p>
+    <h2><a href="/seminars/{{ it.seminar.id }}">{{ it.seminar.title }}</a></h2>
+    <a class="btn btn-{{ it.vm.card_variant }}" data-variant="{{ it.vm.card_variant }}" href="/seminars/{{ it.seminar.id }}">Details</a>
+  </article>
+  {% else %}<p>No seminars found.</p>{% endfor %}
+</div>
+{% endblock %}

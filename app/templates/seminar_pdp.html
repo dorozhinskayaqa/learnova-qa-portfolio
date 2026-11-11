@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% from "_macros.html" import btn, wishlist_btn, timer_attrs, lead_popup, pinned_bar, description %}
+{% block title %}{{ s.title }}{% endblock %}
+{% block bodyattrs %}data-page="seminar" data-item-id="{{ s.id }}" data-case="{{ vm.case }}" data-category="{{ s.category }}"{% endblock %}
+
+{% macro panel_body(panel) %}
+  {% if panel.old_price %}<s class="old-price" data-testid="old-price">{{ panel.old_price }}</s>{% endif %}
+  <p class="price" data-testid="price" {% if panel.promo_ends_at %}data-promotion-ends="{{ panel.promo_ends_at }}"{% endif %}>{{ panel.price }}</p>
+  {% if panel.installments %}
+    <button type="button" class="link" data-action="installments" data-testid="installments">Installments from {{ panel.installments }} per month</button>
+  {% endif %}
+  <p class="bonus" data-testid="bonus">{{ panel.bonus }}</p>
+  {% set t_ends = panel.promo_ends_at if (panel.show_timer and vm.pinned_timer_allowed) else None %}
+  {% if panel.kind == "subscription" %}
+    {{ btn("Choose " ~ tariff.name ~ " Pass", "danger", "get_tariff", main=True,
+           extra=(('data-needs-option ' if vm.options_popup else '') ~ timer_attrs(t_ends, panel.promo_pct))) }}
+  {% else %}
+    <div class="counter" data-testid="ticket-counter">
+      <button type="button" aria-label="Decrease tickets" data-qty="-1">−</button>
+      <input aria-label="Number of tickets" value="1" readonly data-qty-input>
+      <button type="button" aria-label="Increase tickets" data-qty="1">+</button>
+    </div>
+    <div class="row">
+      {{ btn("Buy now", "danger", "buy_now", main=True,
+             extra=(('data-needs-option ' if vm.options_popup else '') ~ timer_attrs(t_ends, panel.promo_pct))) }}
+      {{ wishlist_btn(s.id, vm.in_wishlist) }}
+    </div>
+  {% endif %}
+  <div class="details" data-testid="details">
+    {% if panel.included_title %}<h3>{{ panel.included_title }}</h3>{% endif %}
+    <ul>{% for d in panel.details %}<li>{{ d }}</li>{% endfor %}</ul>
+  </div>
+{% endmacro %}
+
+{% block content %}
+<article class="pdp">
+  <section class="pdp-main">
+    <p class="eyebrow">{{ s.city }}, {{ s.country }} · {{ s.date }}</p>
+    <h1>{{ s.title }}</h1>
+    {{ description() }}
+  </section>
+
+  <aside class="price-block" id="price-block" data-testid="price-block" aria-label="Price block">
+    {% if vm.status %}<p class="status" data-testid="status">{{ vm.status }}</p>{% endif %}
+    {% if vm.tickets %}<p class="tickets" data-testid="tickets">You have {{ vm.tickets }}</p>{% endif %}
+    {% if vm.old_price %}<s class="old-price" data-testid="old-price">{{ vm.old_price }}</s>{% endif %}
+    {% if vm.text %}<p class="block-text" data-testid="block-text">{{ vm.text }}</p>{% endif %}
+
+    {% if vm.case == "archived" %}
+      {{ btn("Go to catalog", "primary", "catalog", main=True) }}
+    {% elif vm.case == "full" %}
+      <div class="row">
+        {{ btn("Join the waiting list", "primary", "waiting_list", main=True) }}
+        {{ wishlist_btn(s.id, vm.in_wishlist) }}
+      </div>
+    {% elif vm.case == "member_eligible" %}
+      <div class="row">
+        {{ btn("Reserve seat", "primary", "register", main=True, extra=('data-needs-option' if vm.options_popup else '')) }}
+        {{ wishlist_btn(s.id, vm.in_wishlist) }}
+      </div>
+    {% endif %}
+
+    {% if vm.panels|length == 2 %}
+      <div role="tablist" aria-label="Access options" class="tabs">
+        {% for panel in vm.panels %}
+          <button type="button" role="tab" id="tab-{{ panel.kind }}" aria-controls="panel-{{ panel.kind }}"
+                  aria-selected="{{ 'true' if loop.first else 'false' }}">{{ panel.title }}</button>
+        {% endfor %}
+      </div>
+      {% for panel in vm.panels %}
+        <div role="tabpanel" id="panel-{{ panel.kind }}" aria-labelledby="tab-{{ panel.kind }}" class="panel"
+             {% if not loop.first %}hidden{% endif %}>{{ panel_body(panel) }}</div>
+      {% endfor %}
+    {% elif vm.panels|length == 1 %}
+      <div class="panel" data-testid="panel-{{ vm.panels[0].kind }}">{{ panel_body(vm.panels[0]) }}</div>
+    {% endif %}
+  </aside>
+</article>
+{% endblock %}
+
+{% block after %}
+<div class="overlay" id="options-popup" role="dialog" aria-modal="true" aria-labelledby="options-title" hidden>
+  <div class="dialog">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <h2 id="options-title">Choose a ticket type</h2>
+    <fieldset>
+      <legend class="sr-only">Attendance option</legend>
+      {% for o in vm.options %}
+        <label class="option"><input type="radio" name="attendance-option" value="{{ o.id }}" data-membership-included="{{ 'true' if o.get('membership_included', o.id == 'core') else 'false' }}" {% if loop.first %}checked{% endif %}> {{ o.name }}</label>
+      {% endfor %}
+    </fieldset>
+    <button type="button" class="btn btn-primary" data-variant="primary" data-options-confirm></button>
+  </div>
+</div>
+
+<div class="overlay" id="confirmation-popup" role="dialog" aria-modal="true" aria-labelledby="confirmation-title" hidden>
+  <div class="dialog">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <h2 id="confirmation-title">Seat reserved</h2>
+    <p>Your seat is held. Workshop notes will be available in your account.</p>
+  </div>
+</div>
+
+<div class="overlay" id="attendee-popup" role="dialog" aria-modal="true" aria-labelledby="attendee-title" hidden>
+  <div class="dialog">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <h2 id="attendee-title">Attendee details</h2>
+    <label>Name for the attendee list <input name="attendee_name"></label>
+    <button type="button" class="btn btn-primary" data-variant="primary" data-close>Save</button>
+  </div>
+</div>
+
+<div class="overlay" id="membership-popup" role="dialog" aria-modal="true" aria-labelledby="membership-title" {% if paid != "tariff" %}hidden{% endif %}>
+  <div class="dialog">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <h2 id="membership-title">{{ tariff.name }} Pass ready</h2>
+    <p>Your Pass is active. You can now register for events included in your plan.</p>
+  </div>
+</div>
+
+{{ lead_popup() }}
+{% if vm.has_main_control %}{{ pinned_bar(vm.show_heart, vm.in_wishlist, s.id) }}{% endif %}
+{% endblock %}

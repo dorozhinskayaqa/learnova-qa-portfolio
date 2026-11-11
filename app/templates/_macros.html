@@ -1,0 +1,60 @@
+{% macro btn(label, variant, action, main=False, extra='') -%}
+<button type="button" class="btn btn-{{ variant }}" data-variant="{{ variant }}" data-action="{{ action }}"{% if main %} data-main-control{% endif %} {{ extra|safe }}>{{ label }}</button>
+{%- endmacro %}
+
+{% macro wishlist_btn(item_id, in_wishlist) -%}
+{% if in_wishlist -%}
+<a href="/wishlist" class="btn btn-danger-plain" data-variant="danger-plain" data-wishlist-btn>In wishlist</a>
+{%- else -%}
+<button type="button" class="btn btn-info" data-variant="info" data-action="wishlist" data-wishlist-btn data-item="{{ item_id }}">To wishlist</button>
+{%- endif %}
+{%- endmacro %}
+
+{% macro timer_attrs(ends_at, pct) -%}
+{% if ends_at %}data-timer-ends="{{ ends_at }}" data-timer-pct="{{ pct }}"{% endif %}
+{%- endmacro %}
+
+{% macro lead_popup() -%}
+<div class="overlay" id="lead-popup" role="dialog" aria-modal="true" aria-labelledby="lead-title" hidden>
+  <div class="dialog">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <h2 id="lead-title">Leave your contacts</h2>
+    <form data-lead-form novalidate>
+      <input type="hidden" name="form">
+      <label>Name <input name="name" autocomplete="name"></label>
+      <p class="error" data-error="name"></p>
+      <label>E-mail <input name="email" type="email" autocomplete="email"></label>
+      <p class="error" data-error="email"></p>
+      <button type="submit" class="btn btn-primary" data-variant="primary">Send</button>
+    </form>
+    <p class="success" data-lead-success hidden>Thank you! We will contact you soon.</p>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro pinned_bar(show_heart, in_wishlist, item_id) -%}
+<div class="pinned" id="pinned" data-testid="pinned-bar" role="region" aria-label="Pinned actions" hidden>
+  <div class="pinned-timer" data-testid="pinned-timer" hidden>
+    <span class="hurry">Hurry up! <b data-pct></b></span>
+    <span><span data-left></span> left</span>
+  </div>
+  {% if show_heart %}
+  <button type="button" class="heart" data-action="wishlist" data-item="{{ item_id }}" data-heart
+          aria-label="{{ 'In wishlist' if in_wishlist else 'Add to wishlist' }}" aria-pressed="{{ 'true' if in_wishlist else 'false' }}">♥</button>
+  {% endif %}
+  <button type="button" class="btn" data-pinned-proxy></button>
+</div>
+{%- endmacro %}
+
+{% macro description() -%}
+<section class="description" aria-label="About">
+  <h2>About this program</h2>
+  <p>This is placeholder content of a fictional demo platform. It exists so that the page is long enough to scroll on mobile and the pinned control can be tested.</p>
+  <h3>What you will learn</h3>
+  <ul><li>Structuring a complex topic into clear steps</li><li>Hands-on practice with real-life style exercises</li><li>Reviewing results with peers and the instructor</li></ul>
+  <h3>Program</h3>
+  {% for d in range(1, 9) %}<p><b>Module {{ d }}.</b> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>{% endfor %}
+  <h3>Instructor</h3>
+  <p>An experienced practitioner (fictional persona) with many years of teaching.</p>
+</section>
+{%- endmacro %}

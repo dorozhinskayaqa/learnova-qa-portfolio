@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block bodyattrs %}data-page="checkout"{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+<section class="checkout" aria-label="Order summary">
+  <p data-testid="checkout-item">{{ title }}</p>
+  <p data-testid="checkout-line">{{ line }}</p>
+  <p class="price" data-testid="checkout-total">Total: {{ total }}</p>
+  <button type="button" class="btn btn-danger" data-variant="danger" data-action="pay">Pay</button>
+  <p class="success" data-testid="order-success" hidden>Payment successful. Thank you!</p>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Online learning{% endblock %}
+{% block bodyattrs %}data-page="catalog-online"{% endblock %}
+{% block content %}
+<h1>Online learning</h1>
+{% if category %}<p class="filter" data-testid="active-filter">Category: {{ category }}</p>{% endif %}
+<div class="grid">
+  {% for it in items %}
+  <article class="card" data-testid="product-card" aria-label="{{ it.p.title }}">
+    <p class="eyebrow">Online {{ it.p.type }}</p>
+    <h2><a href="/online/{{ it.p.id }}">{{ it.p.title }}</a></h2>
+    {% if it.cfg.card %}
+      <div class="row">
+        <a class="play" href="{{ it.href }}" aria-label="Play">▶</a>
+        <a class="btn btn-{{ it.cfg.card }}" data-variant="{{ it.cfg.card }}" href="{{ it.href }}">Watch</a>
+      </div>
+    {% endif %}
+  </article>
+  {% else %}<p>No content found.</p>{% endfor %}
+</div>
+{% endblock %}

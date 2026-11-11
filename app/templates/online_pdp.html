@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% from "_macros.html" import btn, timer_attrs, lead_popup, pinned_bar, description %}
+{% block title %}{{ p.title }}{% endblock %}
+{% block bodyattrs %}data-page="online" data-item-id="{{ p.id }}" data-case="{{ case }}" data-category="{{ p.category }}" data-play-href="{{ play_href }}"{% endblock %}
+
+{% block content %}
+<article class="pdp">
+  <section class="pdp-main">
+    <p class="eyebrow">Online {{ p.type }}</p>
+    <h1>{{ p.title }}</h1>
+
+    <section class="video-block" data-testid="video-block" aria-label="Video block">
+      {% if selected %}
+        <div class="player" data-testid="player" data-lesson-id="{{ selected.id }}"
+             data-state="{{ 'playing' if autoplay else 'paused' }}" data-position="{{ position }}">
+          {% if autoplay %}▶ Now playing: <b>{{ selected.title }}</b> from {{ '%02d:%02d'|format(position // 60, position % 60) }}
+          {% else %}{{ selected.title }}{% endif %}
+        </div>
+      {% else %}
+        <div class="player poster" data-testid="player" data-state="idle">Course overview</div>
+      {% endif %}
+
+      {% if text %}<p class="video-text" data-testid="video-text">{{ text }}</p>{% endif %}
+      {% if cfg.countdown %}
+        <p class="countdown" data-testid="countdown" data-countdown-to="{{ p.starts_at }}"><span data-left></span> left until the start of the webinar.</p>
+      {% endif %}
+
+      {% if cfg.controls or (cfg.preview and p.previews) %}
+      <div class="row" data-testid="video-controls">
+        {% for label, variant, action in cfg.controls %}
+          {% set is_main = loop.first and pinned == "video" %}
+          {{ btn(label, variant, action, main=is_main,
+                 extra=(timer_attrs(offer.promo_ends_at, offer.promo_pct) if is_main and action == 'checkout_tariff' else '')) }}
+        {% endfor %}
+        {% if cfg.preview and p.previews %}{{ btn("Preview", "plain", "preview") }}{% endif %}
+      </div>
+      {% endif %}
+    </section>
+
+    {{ description() }}
+  </section>
+
+  {% if lessons %}
+  <nav class="sidebar" aria-label="Lessons">
+    <h2>Lessons</h2>
+    <ol>
+      {% for l in lessons %}
+        <li><a href="/online/{{ l.id }}?from=course" {% if selected and selected.id == l.id %}aria-current="true"{% endif %}>{{ l.title }}</a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+  {% endif %}
+
+  {% if cfg.price %}
+    {% if sess.platform == "site" %}
+    <aside class="price-block" id="price-block" data-testid="price-block" aria-label="Price block" tabindex="-1">
+      <h2>{{ tariff.name }} Pass</h2>
+      {% if offer.old_price %}<s class="old-price" data-testid="old-price">{{ offer.old_price }}</s>{% endif %}
+      <p class="price" data-testid="price" {% if offer.promo_ends_at %}data-promotion-ends="{{ offer.promo_ends_at }}"{% endif %}>{{ offer.price }}</p>
+      {{ btn("Choose " ~ tariff.name ~ " Pass", "danger", "checkout_tariff", main=(pinned == "price"),
+             extra=timer_attrs(offer.promo_ends_at, offer.promo_pct)) }}
+    </aside>
+    {% else %}
+    <aside class="price-block" id="price-block" data-testid="membership-lead-form" aria-label="Pass lead form" tabindex="-1">
+      <h2>Get Pass</h2>
+      <p>You can't purchase the Pass in the App. Leave your contacts and we will help.</p>
+      <form data-lead-form data-form="membership_lead" novalidate>
+        <label>Name <input name="name"></label><p class="error" data-error="name"></p>
+        <label>E-mail <input name="email" type="email"></label><p class="error" data-error="email"></p>
+        <button type="submit" class="btn btn-primary" data-variant="primary">Send</button>
+      </form>
+      <p class="success" data-lead-success hidden>Thank you! We will contact you soon.</p>
+    </aside>
+    {% endif %}
+  {% endif %}
+</article>
+{% endblock %}
+
+{% block after %}
+<div class="overlay" id="tariffs-popup" role="dialog" aria-modal="true" aria-labelledby="tariffs-title" hidden>
+  <div class="dialog">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <h2 id="tariffs-title">Choose a Pass</h2>
+    <div class="tariff" data-testid="tariff-option">
+      <h3>{{ tariff.name }}</h3><p>{{ offer.price }}</p>
+      {{ btn("Choose " ~ tariff.name, "danger", "checkout_tariff") }}
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="preview-popup" role="dialog" aria-modal="true" aria-labelledby="preview-title" hidden>
+  <div class="dialog">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <h2 id="preview-title">Preview</h2>
+    <ul>{% for t in (p.previews or []) %}<li>{{ t }}</li>{% endfor %}</ul>
+  </div>
+</div>
+
+<div class="overlay" id="confirm-access-popup" role="dialog" aria-modal="true" aria-labelledby="confirm-access-title" hidden>
+  <div class="dialog">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <h2 id="confirm-access-title">Use session credits</h2>
+    <p data-testid="confirm-access-text">{{ credits }} lesson credits will be charged from your balance ({{ sess.user.subscription.balance if sess.user.subscription else 0 }} left).</p>
+    <button type="button" class="btn btn-primary" data-variant="primary" data-action="confirm_credits_ok">Confirm</button>
+  </div>
+</div>
+
+<div class="overlay" id="membership-popup" role="dialog" aria-modal="true" aria-labelledby="membership-title" {% if paid != "tariff" %}hidden{% endif %}>
+  <div class="dialog">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <h2 id="membership-title">{{ tariff.name }} Pass ready</h2>
+    <p>Your Pass is active.</p>
+  </div>
+</div>
+
+{% if pinned %}{{ pinned_bar(heart, in_wishlist, p.id) }}{% endif %}
+{% endblock %}

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "LAB-01",
+    "requirement": "contract",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/api/test_contract.py"
+    ]
+  },
+  {
+    "id": "LAB-02",
+    "requirement": "online access and checkout api",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/api/test_online_access_and_checkout_api.py"
+    ]
+  },
+  {
+    "id": "LAB-03",
+    "requirement": "resilience",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/api/test_resilience.py"
+    ]
+  },
+  {
+    "id": "LAB-04",
+    "requirement": "seminar registration api",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/api/test_seminar_registration_api.py"
+    ]
+  },
+  {
+    "id": "LAB-05",
+    "requirement": "wishlist and leads api",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/api/test_wishlist_and_leads_api.py"
+    ]
+  },
+  {
+    "id": "LAB-06",
+    "requirement": "database",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/integration/test_database.py"
+    ]
+  },
+  {
+    "id": "LAB-07",
+    "requirement": "load gate",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/integration/test_load_gate.py"
+    ]
+  },
+  {
+    "id": "LAB-08",
+    "requirement": "online behaviors",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/ui/online/test_online_behaviors.py"
+    ]
+  },
+  {
+    "id": "LAB-09",
+    "requirement": "online cases",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/ui/online/test_online_cases.py"
+    ]
+  },
+  {
+    "id": "LAB-10",
+    "requirement": "online pinned",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/ui/online/test_online_pinned.py"
+    ]
+  },
+  {
+    "id": "LAB-11",
+    "requirement": "attendance options",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/ui/seminar/test_attendance_options.py"
+    ]
+  },
+  {
+    "id": "LAB-12",
+    "requirement": "controls",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/ui/seminar/test_controls.py"
+    ]
+  },
+  {
+    "id": "LAB-13",
+    "requirement": "pinned control",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/ui/seminar/test_pinned_control.py"
+    ]
+  },
+  {
+    "id": "LAB-14",
+    "requirement": "price block cases",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/ui/seminar/test_price_block_cases.py"
+    ]
+  },
+  {
+    "id": "LAB-15",
+    "requirement": "price block tabs",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/ui/seminar/test_price_block_tabs.py"
+    ]
+  },
+  {
+    "id": "LAB-16",
+    "requirement": "product card",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/ui/seminar/test_product_card.py"
+    ]
+  },
+  {
+    "id": "LAB-17",
+    "requirement": "registration with membership",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/ui/seminar/test_registration_with_membership.py"
+    ]
+  },
+  {
+    "id": "LAB-18",
+    "requirement": "resilience and accessibility",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/ui/test_resilience_and_accessibility.py"
+    ]
+  },
+  {
+    "id": "LAB-19",
+    "requirement": "attributes and credits",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/unit/test_attributes_and_credits.py"
+    ]
+  },
+  {
+    "id": "LAB-20",
+    "requirement": "case resolvers",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/unit/test_case_resolvers.py"
+    ]
+  },
+  {
+    "id": "LAB-21",
+    "requirement": "load sla",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/unit/test_load_sla.py"
+    ]
+  },
+  {
+    "id": "LAB-22",
+    "requirement": "pricing",
+    "basis": "Synthetic lab rule",
+    "coverage": "partial",
+    "tests": [
+      "tests/unit/test_pricing.py"
+    ]
+  }
+]

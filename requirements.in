@@ -1,0 +1,9 @@
+Flask
+pytest
+pytest-playwright
+pytest-xdist
+requests
+jsonschema
+locust
+psutil
+gunicorn; sys_platform != "win32"
