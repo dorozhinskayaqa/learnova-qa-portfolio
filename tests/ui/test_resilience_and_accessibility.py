@@ -150,7 +150,7 @@ def test_owned_course_card_resumes_first_lesson_in_every_subcase(page: Page, sce
 
 
 @pytest.mark.parametrize("status", ["active", "renewal_window"])
-def test_online_grace_membership_has_same_credit_flow(page: Page, scenario, status):
+def test_online_renewal_window_has_same_credit_flow(page: Page, scenario, status):
     sc, pid = online_case('credit_offer')
     sc.user["subscription"] = subscription(status=status)
     session = scenario(sc, page)

@@ -114,9 +114,9 @@ def test_member_eligible_text_mentions_standard_option_when_event_has_options(pa
     [
         pytest.param(subscription(balance=1), 'member_eligible', id="balance-1"),
         pytest.param(subscription(balance="unlimited"), 'member_eligible', id="unlimited"),
-        pytest.param(subscription(balance=3, status="renewal_window"), 'member_eligible', id="grace-period-is-active"),
+        pytest.param(subscription(balance=3, status="renewal_window"), 'member_eligible', id="renewal-window-is-active"),
         pytest.param(subscription(balance=0), 'dual_offer', id="balance-0"),
-        pytest.param(subscription(balance=3, topics=["design"]), 'dual_offer', id="country-not-in-tariff"),
+        pytest.param(subscription(balance=3, topics=["design"]), 'dual_offer', id="topic-not-in-pass"),
         pytest.param(subscription(balance=3, status="expired"), 'dual_offer', id="expired"),
     ],
 )

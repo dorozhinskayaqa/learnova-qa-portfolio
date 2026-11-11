@@ -37,7 +37,7 @@ def test_second_registration_is_rejected_and_charges_nothing(seeded):
         pytest.param(None, id="no-subscription"),
         pytest.param(subscription(balance=0), id="balance-0"),
         pytest.param(subscription(status="expired"), id="expired"),
-        pytest.param(subscription(topics=["writing"]), id="country-not-covered"),
+        pytest.param(subscription(topics=["writing"]), id="topic-not-covered"),
     ],
 )
 def test_not_eligible_member_gets_403(seeded, membership):

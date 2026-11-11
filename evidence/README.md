@@ -6,6 +6,6 @@
 - `ui/checkout.png`: selected manual in-app-browser check of three Plus tickets at €800 each. This screenshot is illustrative evidence, not a substitute for the automated browser suite.
 - `verification.json`: compact results. `sha256.json` hashes the retained files except itself.
 
-The CI reference is the executed code commit. Later evidence/documentation commits preserve the application and tests; a shell comment was corrected to describe exit code 2. The local load manifests match the delivered files, including that comment. CI artifacts on GitHub expire after 14 days, so XML evidence is retained here.
+The CI reference is the executed code commit. Later commits add evidence/documentation and clarify diagnostic test names without changing assertions or application behaviour; a shell comment was corrected to describe exit code 2. The local load manifests match the delivered files, including that comment. CI artifacts on GitHub expire after 14 days, so XML evidence is retained here. The inventory in verification.json belongs to that recorded run; the current collection hash is in docs/test-inventory.json.
 
 Only results from the synthetic release are included. Work documents, earlier staging reports, personal machine paths and full job logs are excluded. No benchmark from a different source revision is relabelled as this release.

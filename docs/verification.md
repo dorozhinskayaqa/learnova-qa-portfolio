@@ -1,6 +1,6 @@
 # Verification — 11 November 2026
 
-[Actual successful GitHub run](https://github.com/dorozhinskayaqa/learnova-qa-portfolio/actions/runs/43000402926) tested commit `dd3c510adaedbf52e95b5d7b17e04aeade039ec4`. All five jobs passed. [Retained evidence](../evidence/README.md) includes the original CI XMLs and machine-readable results. Evidence/documentation additions follow that executed commit; application and test code are unchanged.
+[Actual successful GitHub run](https://github.com/dorozhinskayaqa/learnova-qa-portfolio/actions/runs/43000402926) tested commit `dd3c510adaedbf52e95b5d7b17e04aeade039ec4`. All five jobs passed. [Retained evidence](../evidence/README.md) includes the original CI XMLs and machine-readable results. Later commits add evidence/documentation, preserve raw CSV line endings and clarify diagnostic test names. Assertions and application behaviour are unchanged.
 
 | Check | Executed result | Scope |
 | --- | --- | --- |
