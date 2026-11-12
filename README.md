@@ -1,10 +1,8 @@
 # Learnova QA Lab
 
-> **Portfolio demo / Демонстрационный проект для портфолио**
+> **Portfolio demo**
 >
 > This portfolio demo adapts practical QA scenarios to a fictional platform with synthetic requirements and test data. Original workplace documents, confidential customer or production data, internal links, original screenshots and production application code are excluded.
->
-> Это демонстрационный проект для QA-портфолио: практические сценарии адаптированы под вымышленный стенд с синтетическими требованиями и данными. Исходные рабочие документы, конфиденциальные клиентские и производственные данные, внутренние ссылки, оригинальные скриншоты и код рабочей системы не включены.
 
 The lab covers workshop booking and digital-resource access. See the [data and confidentiality boundary](docs/privacy.md).
 
