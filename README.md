@@ -1,6 +1,12 @@
 # Learnova QA Lab
 
-A self-contained fictional lab for testing workshop booking and digital-resource access. Its acceptance rules, fixtures, names, copy, topics and integrations are synthetic. It contains no source requirements, customer data or production implementation from an employer.
+> **Portfolio demo / Демонстрационный проект для портфолио**
+>
+> This portfolio demo adapts practical QA scenarios to a fictional platform with synthetic requirements and test data. Original workplace documents, confidential customer or production data, internal links, original screenshots and production application code are excluded.
+>
+> Это демонстрационный проект для QA-портфолио: практические сценарии адаптированы под вымышленный стенд с синтетическими требованиями и данными. Исходные рабочие документы, конфиденциальные клиентские и производственные данные, внутренние ссылки, оригинальные скриншоты и код рабочей системы не включены.
+
+The lab covers workshop booking and digital-resource access. See the [data and confidentiality boundary](docs/privacy.md).
 
 The useful review path is **risk → rule → oracle → evidence**: start with [lab rules](docs/lab-rules.md), [retry/concurrency tests](tests/api/test_resilience.py), [SQL rollback checks](tests/integration/test_database.py) and [verification](docs/verification.md). A short [case study](docs/case-study.md) explains the failure oracles and an actual CI correction.
 
