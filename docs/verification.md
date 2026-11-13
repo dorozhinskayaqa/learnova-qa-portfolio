@@ -1,6 +1,14 @@
-# Verification — 11 November 2026
+# Verification
 
-[Actual successful GitHub run](https://github.com/dorozhinskayaqa/learnova-qa-portfolio/actions/runs/43000402926) tested commit `dd3c510adaedbf52e95b5d7b17e04aeade039ec4`. All five jobs passed. [Retained evidence](../evidence/README.md) includes the original CI XMLs and machine-readable results. Later commits add evidence/documentation, preserve raw CSV line endings and clarify diagnostic test names. Assertions and application behaviour are unchanged.
+## Demo entry fix — 13 November 2026
+
+The root URL in explicit demo mode now bootstraps a missing, unknown or expired identity. A valid identity keeps its state. Ordinary application mode still rejects anonymous access and does not expose the demo bootstrap.
+
+Five integration regressions cover those partitions and state preservation. A browser smoke checks a fresh root visit followed by the home link. The current inventory is 499 instances: 111 unit, 96 API, 17 integration and 275 UI-layer checks, including two non-browser table guards. The local fast suite passed all 224 cases. Current browser and load-smoke execution is recorded in [GitHub Actions](https://github.com/dorozhinskayaqa/learnova-qa-portfolio/actions/workflows/tests.yml).
+
+## Retained baseline — 11 November 2026
+
+[Successful baseline run](https://github.com/dorozhinskayaqa/learnova-qa-portfolio/actions/runs/43000402926) tested commit `dd3c510adaedbf52e95b5d7b17e04aeade039ec4`. All five jobs passed. [Retained evidence](../evidence/README.md) contains the original CI XMLs and measured load data for that revision. These are historical baseline results; they do not claim that later application files match the old source manifests or that a new latency experiment has been performed.
 
 | Check | Executed result | Scope |
 | --- | --- | --- |
@@ -17,6 +25,6 @@
 
 The minimum local load endpoint count was 37. Per-endpoint p95 values and raw CSVs are retained; the chosen minimum of 20 samples is a demonstration gate, not a statistically strong capacity estimate. Generation and server shared one macOS arm64 computer. CPU/RSS reads were denied and remain explicitly unavailable. Stress, spike, soak and breakpoint profiles are implemented but were not executed for this release.
 
-Local environment: Python 3.12.10, exact packages in requirements.lock and per-profile environment files. Source manifests match the delivered app/load files. macOS denied a direct Playwright Chromium launch; GitHub supplies the successful automated browser results. The separate manual browser check verified Plus/quantity/total navigation and the rewritten synthetic copy.
+Local environment: Python 3.12.10, exact packages in requirements.lock and per-profile environment files. Source manifests identify the app/load files measured for this baseline; later versions may differ. macOS denied a direct Playwright Chromium launch; GitHub supplies the successful automated browser results. The separate manual browser check verified Plus/quantity/total navigation and the rewritten synthetic copy.
 
 Original source requirements and pre-anonymization evidence were never uploaded. [Privacy boundary](privacy.md) describes the checks and their limits. Payments/media/provider delivery remain simulations; SQL persistence and HTTP transactions are real.

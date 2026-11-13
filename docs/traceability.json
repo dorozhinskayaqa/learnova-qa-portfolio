@@ -220,5 +220,18 @@
       "tests/unit/test_workload_data.py",
       "tests/integration/test_load_gate.py"
     ]
+  },
+  {
+    "id": "LAB-17",
+    "requirement": "Interactive demo entry",
+    "rule": "Explicit demo mode recovers missing, unknown or expired identities at the root URL, while preserving valid sessions and ordinary API protection.",
+    "basis": "Synthetic lab rule",
+    "section": "API and storage invariants",
+    "technique": "Fresh browser journey; identity partitions; state preservation",
+    "coverage": "partial",
+    "tests": [
+      "tests/integration/test_demo_entry.py",
+      "tests/ui/test_demo_entry.py"
+    ]
   }
 ]

@@ -32,7 +32,7 @@ Modal focus moves inside, wraps with Tab/Shift+Tab, returns to an available trig
 
 ## API and storage invariants
 
-The synthetic sid cookie selects an isolated lab identity. Missing/unknown identity is 401. Debug seeding/state/clock and the demo bootstrap require explicit opt-in and are disabled by default. This identity mechanism is not production login.
+The synthetic sid cookie selects an isolated lab identity. Protected pages and APIs reject a missing/unknown identity with 401. In explicitly enabled demo mode, the root page redirects a missing, unknown or expired identity to the demo bootstrap; a valid identity opens the catalog without resetting state. The bootstrap creates a fresh synthetic identity. Debug seeding/state/clock and the demo bootstrap require explicit opt-in and are disabled by default. This identity mechanism is not production login.
 
 An optional checkout Idempotency-Key is scoped to identity and identical JSON. Replay returns the original order with 200; a changed body conflicts with 409. A new valid request without the key is a separate purchase. The browser preserves the key after a lost response and creates a new key for a new checkout intent.
 

@@ -1,6 +1,6 @@
 """Learnova - a fictional learning platform used as the system under test.
 
-Run locally:  python -m app.main  (http://127.0.0.1:5005)
+Interactive demo: python -m app.demo (http://127.0.0.1:5005)
 """
 from __future__ import annotations
 
@@ -144,6 +144,8 @@ def create_app(test_api: bool | None = None, *, db_path=None, clock=None) -> Fla
     # ------------------------------------------------------------ pages
     @app.get("/")
     def index():
+        if test_api and g.session is None:
+            return redirect("/demo")
         return redirect("/catalog/in-person")
 
     @app.get("/catalog/in-person")

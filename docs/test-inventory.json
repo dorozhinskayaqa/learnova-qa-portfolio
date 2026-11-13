@@ -1,12 +1,12 @@
 {
-  "total": 493,
+  "total": 499,
   "counts": {
     "api": 96,
-    "integration": 12,
-    "ui": 23,
+    "integration": 17,
+    "ui": 24,
     "ui/online": 133,
     "ui/seminar": 118,
     "unit": 111
   },
-  "node_id_sha256": "471d9a12eb7886a62d293d9977223144d8b260d2c9831d4664d45348c9adfb3c"
+  "node_id_sha256": "3df9947f8520ef975c306689a5978ee54c7c2e5d0ed89ca3afa5e73d951d47bb"
 }
