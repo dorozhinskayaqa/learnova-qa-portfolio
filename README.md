@@ -42,6 +42,8 @@ On Linux CI install browsers with `--with-deps`. Windows users can run the funct
 
 An original industrial interface inspired by the visual direction of [Terminal Industries](https://terminal-industries.com/): forest green, pale surfaces, a lime accent, large typography and grouped cards. Illustrations are local, original SVG assets. [Design and test contracts](docs/design-system.md) describe the responsive layout and regression safeguards.
 
+![Learnova industrial catalog](docs/images/catalog-desktop.jpg)
+
 ## Engineering evidence
 
 | Skill | Where to inspect |

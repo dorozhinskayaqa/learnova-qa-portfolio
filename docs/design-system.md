@@ -14,6 +14,6 @@ The internal `primary`, `danger`, `info` and `plain` action variants remain stab
 - The mobile pinned bar follows the active action and accounts for the floating header. Desktop enrollment stays in a side rail; mobile enrollment follows the learning content.
 - Dialog content has a stable test hook. Focus containment, Escape, focus return and inert background behaviour remain covered.
 - Page Objects scroll to the Program heading in document coordinates with measured header clearance, rather than assuming a particular positioned ancestor.
-- Responsive regression journeys test actual horizontal overflow and whether the browser hit-tests a focused action as visible, then complete a Plus ticket purchase.
+- Responsive regression journeys test actual horizontal overflow and whether the browser hit-tests a focused action as visible, then complete a Plus ticket purchase and submit the app-mode Pass contact form.
 
 Two viewport cases (375px and 1280px) run with Chromium and in the Firefox/WebKit compatibility subset. The full existing UI suite and three independent pinned/resilience repeats remain enabled. These checks protect behaviour; they do not constitute a full accessibility certification or pixel-by-pixel visual coverage.

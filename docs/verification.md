@@ -2,7 +2,7 @@
 
 ## Industrial visual redesign — 15 November 2026
 
-The interface now uses an original industrial visual system inspired by Terminal Industries. The current inventory contains 501 instances: 111 unit, 96 API, 17 integration and 277 UI-layer checks. All 224 local fast checks passed. Two responsive browser journeys cover a 375px mobile viewport and a 1280px desktop viewport through catalog, ticket choice and checkout, including horizontal overflow and focused-action occlusion. They also join the Firefox/WebKit compatibility subset.
+The interface now uses an original industrial visual system inspired by Terminal Industries. The current inventory contains 501 instances: 111 unit, 96 API, 17 integration and 277 UI-layer checks. All 224 local fast checks passed. Two responsive browser journeys cover a 375px mobile viewport and a 1280px desktop viewport through catalog, ticket choice, checkout and the app-mode Pass contact form, including horizontal overflow and focused-action occlusion. They also join the Firefox/WebKit compatibility subset.
 
 The Page Object scroll helper now uses document coordinates and the measured header height. The pinned control accounts for the floating header. Existing business assertions, roles and action names remain in place. Full browser and repeat results are recorded in [GitHub Actions](https://github.com/dorozhinskayaqa/learnova-qa-portfolio/actions/workflows/tests.yml); prepared checks alone are not claimed successful. Retained baseline evidence below belongs to its recorded source revision.
 

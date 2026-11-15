@@ -3,6 +3,7 @@ import pytest
 from playwright.sync_api import expect
 
 from tests.pages.checkout import CheckoutPage
+from tests.pages.online_pdp import OnlinePdp
 from tests.pages.seminar_pdp import SeminarPdp
 
 
@@ -22,7 +23,7 @@ def assert_unobscured(control):
 
 @pytest.mark.cross_browser
 @pytest.mark.parametrize("width", [375, 1280], ids=["mobile", "desktop"])
-def test_catalog_dialog_and_checkout_fit_the_responsive_layout(page, width):
+def test_purchase_and_app_contact_fit_the_responsive_layout(page, width):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto("/demo")
     page.get_by_role("navigation", name="Main").get_by_role("link", name="In-person", exact=True).click()
@@ -50,3 +51,15 @@ def test_catalog_dialog_and_checkout_fit_the_responsive_layout(page, width):
     assert_unobscured(pay)
     pay.click()
     expect(page.get_by_test_id("order-success")).to_be_visible()
+
+    page.goto("/demo?scenario=app")
+    page.goto("/online/course-1")
+    form = OnlinePdp(page).lead_form
+    form.get_by_label("Name", exact=True).fill("Alex Tester")
+    form.get_by_label("E-mail", exact=True).fill("alex@example.test")
+    send = form.get_by_role("button", name="Send", exact=True)
+    send.scroll_into_view_if_needed()
+    assert_unobscured(send)
+    assert_fits_viewport(page)
+    send.click()
+    expect(form.get_by_text("Thank you! We will contact you soon.", exact=True)).to_be_visible()
