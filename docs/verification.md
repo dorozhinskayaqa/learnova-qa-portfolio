@@ -1,10 +1,16 @@
 # Verification
 
+## Industrial visual redesign — 15 November 2026
+
+The interface now uses an original industrial visual system inspired by Terminal Industries. The current inventory contains 501 instances: 111 unit, 96 API, 17 integration and 277 UI-layer checks. All 224 local fast checks passed. Two responsive browser journeys cover a 375px mobile viewport and a 1280px desktop viewport through catalog, ticket choice and checkout, including horizontal overflow and focused-action occlusion. They also join the Firefox/WebKit compatibility subset.
+
+The Page Object scroll helper now uses document coordinates and the measured header height. The pinned control accounts for the floating header. Existing business assertions, roles and action names remain in place. Full browser and repeat results are recorded in [GitHub Actions](https://github.com/dorozhinskayaqa/learnova-qa-portfolio/actions/workflows/tests.yml); prepared checks alone are not claimed successful. Retained baseline evidence below belongs to its recorded source revision.
+
 ## Demo entry fix — 13 November 2026
 
 The root URL in explicit demo mode now bootstraps a missing, unknown or expired identity. A valid identity keeps its state. Ordinary application mode still rejects anonymous access and does not expose the demo bootstrap.
 
-Five integration regressions cover those partitions and state preservation. A browser smoke checks a fresh root visit followed by the home link. The current inventory is 499 instances: 111 unit, 96 API, 17 integration and 275 UI-layer checks, including two non-browser table guards. The local fast suite passed all 224 cases. Current browser and load-smoke execution is recorded in [GitHub Actions](https://github.com/dorozhinskayaqa/learnova-qa-portfolio/actions/workflows/tests.yml).
+Five integration regressions cover those partitions and state preservation. A browser smoke checks a fresh root visit followed by the home link. The inventory at this fix was 499 instances: 111 unit, 96 API, 17 integration and 275 UI-layer checks, including two non-browser table guards. The local fast suite passed all 224 cases. Current browser and load-smoke execution is recorded in [GitHub Actions](https://github.com/dorozhinskayaqa/learnova-qa-portfolio/actions/workflows/tests.yml).
 
 ## Retained baseline — 11 November 2026
 

@@ -13,12 +13,16 @@ class BasePage:
         return self.page.get_by_role("dialog", name=name)
 
     def scroll_into_description(self) -> None:
-        """Scroll so that the 'Program' heading is at the top of the viewport.
+        """Place Program below the floating navigation using document coordinates.
 
         Both the video block (above) and the price block (below) are then off-screen,
         which is the moment the pinned control must appear on mobile.
         """
-        self.page.get_by_role("heading", name="Program", exact=True).evaluate("el => window.scrollTo(0, el.offsetTop)")
+        self.page.get_by_role("heading", name="Program", exact=True).evaluate("""el => {
+            const header = document.querySelector('header');
+            const clearance = (header?.offsetHeight || 0) + 40;
+            window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - clearance);
+        }""")
 
     @property
     def pinned(self) -> "PinnedBar":

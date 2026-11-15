@@ -233,5 +233,17 @@
       "tests/integration/test_demo_entry.py",
       "tests/ui/test_demo_entry.py"
     ]
+  },
+  {
+    "id": "LAB-18",
+    "requirement": "Responsive purchase layout",
+    "rule": "Catalog, product, dialog and checkout fit mobile and desktop viewports; focused primary actions remain unobscured.",
+    "basis": "Synthetic lab rule",
+    "section": "Price and presentation decisions",
+    "technique": "Viewport boundaries; actual hit testing; end-to-end purchase",
+    "coverage": "partial",
+    "tests": [
+      "tests/ui/test_responsive_layout.py"
+    ]
   }
 ]

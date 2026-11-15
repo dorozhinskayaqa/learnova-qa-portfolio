@@ -38,6 +38,10 @@ python -m pytest -m 'not unit and not api and not integration' -n 4 --tracing re
 
 On Linux CI install browsers with `--with-deps`. Windows users can run the functional suite with the appropriate venv activation; gunicorn load scripts require Linux/macOS.
 
+## Visual design
+
+An original industrial interface inspired by the visual direction of [Terminal Industries](https://terminal-industries.com/): forest green, pale surfaces, a lime accent, large typography and grouped cards. Illustrations are local, original SVG assets. [Design and test contracts](docs/design-system.md) describe the responsive layout and regression safeguards.
+
 ## Engineering evidence
 
 | Skill | Where to inspect |
@@ -51,7 +55,7 @@ On Linux CI install browsers with `--with-deps`. Windows users can run the funct
 | Performance methodology | Separate functional smoke, latency gate and explicit insufficient-data status |
 | Regression sensitivity | [Three selected mutation experiments](scripts/mutation_smoke.py), not a global mutation score |
 
-The inventory contains **499 parametrized test instances**: 111 unit, 96 API, 17 integration and 275 UI-layer checks. Two UI table guards do not launch a browser. These counts are not a requirement-coverage percentage. [Inventory](docs/test-inventory.json) and trace links are validated against collection.
+The inventory contains **501 parametrized test instances**: 111 unit, 96 API, 17 integration and 277 UI-layer checks. Two UI table guards do not launch a browser. These counts are not a requirement-coverage percentage. [Inventory](docs/test-inventory.json) and trace links are validated against collection.
 
 Payment, media, attendee-profile persistence and provider delivery are simulations. SQLite storage/transactions are real. App-specific purchase rules are simulated in web pages, not an installed/offline application. Production authentication, tax, real FX and distributed capacity are out of scope. [Scope and decisions](docs/strategy.md) explain the limits.
 

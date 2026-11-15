@@ -4,6 +4,7 @@
 {% block bodyattrs %}data-page="online" data-item-id="{{ p.id }}" data-case="{{ case }}" data-category="{{ p.category }}" data-play-href="{{ play_href }}"{% endblock %}
 
 {% block content %}
+<div class="breadcrumb"><a href="/catalog/online">← All resources</a><span>/ {{ p.type }}</span></div>
 <article class="pdp">
   <section class="pdp-main">
     <p class="eyebrow">Online {{ p.type }}</p>
@@ -40,6 +41,7 @@
     {{ description() }}
   </section>
 
+  {% if lessons or cfg.price %}<div class="pdp-rail">{% endif %}
   {% if lessons %}
   <nav class="sidebar" aria-label="Lessons">
     <h2>Lessons</h2>
@@ -73,12 +75,13 @@
     </aside>
     {% endif %}
   {% endif %}
+  {% if lessons or cfg.price %}</div>{% endif %}
 </article>
 {% endblock %}
 
 {% block after %}
 <div class="overlay" id="tariffs-popup" role="dialog" aria-modal="true" aria-labelledby="tariffs-title" hidden>
-  <div class="dialog">
+  <div class="dialog" data-testid="dialog-content">
     <button type="button" class="close" aria-label="Close">×</button>
     <h2 id="tariffs-title">Choose a Pass</h2>
     <div class="tariff" data-testid="tariff-option">
@@ -89,7 +92,7 @@
 </div>
 
 <div class="overlay" id="preview-popup" role="dialog" aria-modal="true" aria-labelledby="preview-title" hidden>
-  <div class="dialog">
+  <div class="dialog" data-testid="dialog-content">
     <button type="button" class="close" aria-label="Close">×</button>
     <h2 id="preview-title">Preview</h2>
     <ul>{% for t in (p.previews or []) %}<li>{{ t }}</li>{% endfor %}</ul>
@@ -97,7 +100,7 @@
 </div>
 
 <div class="overlay" id="confirm-access-popup" role="dialog" aria-modal="true" aria-labelledby="confirm-access-title" hidden>
-  <div class="dialog">
+  <div class="dialog" data-testid="dialog-content">
     <button type="button" class="close" aria-label="Close">×</button>
     <h2 id="confirm-access-title">Use session credits</h2>
     <p data-testid="confirm-access-text">{{ credits }} lesson credits will be charged from your balance ({{ sess.user.subscription.balance if sess.user.subscription else 0 }} left).</p>
@@ -106,7 +109,7 @@
 </div>
 
 <div class="overlay" id="membership-popup" role="dialog" aria-modal="true" aria-labelledby="membership-title" {% if paid != "tariff" %}hidden{% endif %}>
-  <div class="dialog">
+  <div class="dialog" data-testid="dialog-content">
     <button type="button" class="close" aria-label="Close">×</button>
     <h2 id="membership-title">{{ tariff.name }} Pass ready</h2>
     <p>Your Pass is active.</p>

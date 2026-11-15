@@ -1,14 +1,19 @@
 {% extends "base.html" %}
+{% from "_macros.html" import catalog_intro, card_art %}
 {% block title %}In-person learning{% endblock %}
 {% block bodyattrs %}data-page="catalog-in-person"{% endblock %}
 {% block content %}
-<h1>In-person learning</h1>
+{{ catalog_intro('In-person learning', '01 / Workshops', 'Bring your questions. Leave with a new way to work. Practical workshops for people who learn by doing.', '#workshops', 'Explore workshops') }}
+<div class="section-heading" id="workshops"><h2>Find your next step.</h2><p>Small groups. Useful ideas.<br>Room to put them to work.</p></div>
 {% if category %}<p class="filter" data-testid="active-filter">Category: {{ category }}</p>{% endif %}
 <div class="grid">
   {% for it in items %}
   <article class="card" data-testid="product-card" aria-label="{{ it.seminar.title }}">
-    <p class="eyebrow">{{ it.seminar.city }} · {{ it.seminar.date }}</p>
+    <p class="eyebrow">{{ '%02d'|format(loop.index) }} / {{ it.seminar.category }}</p>
     <h2><a href="/seminars/{{ it.seminar.id }}">{{ it.seminar.title }}</a></h2>
+    <p class="card-summary">{{ it.seminar.get('summary', 'Build practical skills through guided exercises and thoughtful discussion.') }}</p>
+    {{ card_art(loop.index0) }}
+    <p class="card-meta"><span>{{ it.seminar.city }}</span><span>{{ it.seminar.date }}</span></p>
     <a class="btn btn-{{ it.vm.card_variant }}" data-variant="{{ it.vm.card_variant }}" href="/seminars/{{ it.seminar.id }}">Details</a>
   </article>
   {% else %}<p>No seminars found.</p>{% endfor %}

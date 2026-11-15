@@ -1,14 +1,18 @@
 {% extends "base.html" %}
+{% from "_macros.html" import catalog_intro, card_art %}
 {% block title %}Online learning{% endblock %}
 {% block bodyattrs %}data-page="catalog-online"{% endblock %}
 {% block content %}
-<h1>Online learning</h1>
+{{ catalog_intro('Online learning', '02 / Digital resources', 'Make space for your next idea. Explore focused sessions and practical series, wherever you work best.', '#resources', 'Explore resources') }}
+<div class="section-heading" id="resources"><h2>Good ideas, on demand.</h2><p>Pick a session.<br>Build on what you know.</p></div>
 {% if category %}<p class="filter" data-testid="active-filter">Category: {{ category }}</p>{% endif %}
 <div class="grid">
   {% for it in items %}
   <article class="card" data-testid="product-card" aria-label="{{ it.p.title }}">
-    <p class="eyebrow">Online {{ it.p.type }}</p>
+    <p class="eyebrow">{{ '%02d'|format(loop.index) }} / Online {{ it.p.type }}</p>
     <h2><a href="/online/{{ it.p.id }}">{{ it.p.title }}</a></h2>
+    <p class="card-summary">A focused learning experience. Explore the ideas, then put them into practice.</p>
+    {{ card_art(loop.index0) }}
     {% if it.cfg.card %}
       <div class="row">
         <a class="play" href="{{ it.href }}" aria-label="Play">▶</a>

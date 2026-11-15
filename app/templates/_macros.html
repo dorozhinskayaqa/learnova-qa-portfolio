@@ -1,3 +1,15 @@
+{% macro catalog_intro(title, label, copy, href, action) -%}
+<section class="catalog-hero" aria-labelledby="catalog-title">
+  <div><span class="section-index">{{ label }}</span><h1 id="catalog-title">{{ title }}</h1><p class="hero-copy">{{ copy }}</p><a class="btn btn-danger" href="{{ href }}">{{ action }} <span aria-hidden="true">↗</span></a></div>
+  <div class="hero-art"><figure><img src="/static/learning-map.svg" alt="" width="640" height="560"><figcaption><span>Ideas into practice</span><span>Learnova / Learning systems</span></figcaption></figure></div>
+</section>
+{%- endmacro %}
+
+{% macro card_art(index) -%}
+{% set covers = ['report-grid.svg', 'decision-map.svg', 'signal-flow.svg'] %}
+<div class="card-media"><img src="/static/{{ covers[index % 3] }}" alt="" width="640" height="440" loading="lazy"></div>
+{%- endmacro %}
+
 {% macro btn(label, variant, action, main=False, extra='') -%}
 <button type="button" class="btn btn-{{ variant }}" data-variant="{{ variant }}" data-action="{{ action }}"{% if main %} data-main-control{% endif %} {{ extra|safe }}>{{ label }}</button>
 {%- endmacro %}
@@ -16,7 +28,7 @@
 
 {% macro lead_popup() -%}
 <div class="overlay" id="lead-popup" role="dialog" aria-modal="true" aria-labelledby="lead-title" hidden>
-  <div class="dialog">
+  <div class="dialog" data-testid="dialog-content">
     <button type="button" class="close" aria-label="Close">×</button>
     <h2 id="lead-title">Leave your contacts</h2>
     <form data-lead-form novalidate>
@@ -63,7 +75,7 @@
     ('Review with a partner', 'Exchange draft reports and ask a partner to trace each conclusion back to its evidence. Revise unclear claims and resolve conflicting interpretations.'),
     ('Present the recommendation', 'Prepare a short report with a decision, supporting evidence and a practical next step. Finish with a discussion of how you would check the outcome.')
   ] %}
-  {% for title, detail in modules %}<p><b>Module {{ loop.index }}. {{ title }}.</b> {{ detail }}</p>{% endfor %}
+  {% for title, detail in modules %}<div class="program-module"><span class="module-index" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span><div><h4>{{ title }}</h4><p>{{ detail }}</p></div></div>{% endfor %}
   <h3>Instructor</h3>
   <p>Alex Vale guides the practice sessions and peer reviews. The course uses a fictional instructor and training dataset.</p>
 </section>

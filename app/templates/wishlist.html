@@ -2,7 +2,9 @@
 {% block title %}Wishlist{% endblock %}
 {% block bodyattrs %}data-page="wishlist"{% endblock %}
 {% block content %}
+<span class="section-index">Saved for later</span>
 <h1>Wishlist</h1>
+<p class="hero-copy">Keep a little space for your next idea.</p>
 <ul class="list" aria-label="Wishlist items">
   {% for i in items %}<li>{{ i.title }}</li>{% else %}<li>Your wishlist is empty.</li>{% endfor %}
 </ul>

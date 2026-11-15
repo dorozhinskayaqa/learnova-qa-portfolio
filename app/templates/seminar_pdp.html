@@ -33,14 +33,18 @@
 {% endmacro %}
 
 {% block content %}
+<div class="breadcrumb"><a href="/catalog/in-person">← All workshops</a><span>/ {{ s.category }}</span></div>
 <article class="pdp">
   <section class="pdp-main">
     <p class="eyebrow">{{ s.city }}, {{ s.country }} · {{ s.date }}</p>
     <h1>{{ s.title }}</h1>
+    <figure class="course-cover"><img src="/static/report-grid.svg" alt="" width="640" height="400"></figure>
+    <dl class="course-facts"><div><dt>Format</dt><dd>In-person workshop</dd></div><div><dt>Location</dt><dd>{{ s.city }}, {{ s.country }}</dd></div><div><dt>Language</dt><dd>{{ s.get('language', 'English') }}</dd></div></dl>
     {{ description() }}
   </section>
 
   <aside class="price-block" id="price-block" data-testid="price-block" aria-label="Price block">
+    <p class="eyebrow">Access & enrollment</p>
     {% if vm.status %}<p class="status" data-testid="status">{{ vm.status }}</p>{% endif %}
     {% if vm.tickets %}<p class="tickets" data-testid="tickets">You have {{ vm.tickets }}</p>{% endif %}
     {% if vm.old_price %}<s class="old-price" data-testid="old-price">{{ vm.old_price }}</s>{% endif %}
@@ -80,7 +84,7 @@
 
 {% block after %}
 <div class="overlay" id="options-popup" role="dialog" aria-modal="true" aria-labelledby="options-title" hidden>
-  <div class="dialog">
+  <div class="dialog" data-testid="dialog-content">
     <button type="button" class="close" aria-label="Close">×</button>
     <h2 id="options-title">Choose a ticket type</h2>
     <fieldset>
@@ -94,7 +98,7 @@
 </div>
 
 <div class="overlay" id="confirmation-popup" role="dialog" aria-modal="true" aria-labelledby="confirmation-title" hidden>
-  <div class="dialog">
+  <div class="dialog" data-testid="dialog-content">
     <button type="button" class="close" aria-label="Close">×</button>
     <h2 id="confirmation-title">Seat reserved</h2>
     <p>Your seat is held. Workshop notes will be available in your account.</p>
@@ -102,7 +106,7 @@
 </div>
 
 <div class="overlay" id="attendee-popup" role="dialog" aria-modal="true" aria-labelledby="attendee-title" hidden>
-  <div class="dialog">
+  <div class="dialog" data-testid="dialog-content">
     <button type="button" class="close" aria-label="Close">×</button>
     <h2 id="attendee-title">Attendee details</h2>
     <label>Name for the attendee list <input name="attendee_name"></label>
@@ -111,7 +115,7 @@
 </div>
 
 <div class="overlay" id="membership-popup" role="dialog" aria-modal="true" aria-labelledby="membership-title" {% if paid != "tariff" %}hidden{% endif %}>
-  <div class="dialog">
+  <div class="dialog" data-testid="dialog-content">
     <button type="button" class="close" aria-label="Close">×</button>
     <h2 id="membership-title">{{ tariff.name }} Pass ready</h2>
     <p>Your Pass is active. You can now register for events included in your plan.</p>

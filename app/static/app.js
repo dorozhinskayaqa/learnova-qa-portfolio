@@ -248,7 +248,11 @@
     if (!pinned) return;
     const m = mainControl();
     let offscreen = true;
-    if (m) { const r = m.getBoundingClientRect(); offscreen = r.bottom <= 0 || r.top >= window.innerHeight; }
+    if (m) {
+      const r = m.getBoundingClientRect();
+      const visibleTop = Math.max(0, $('header')?.getBoundingClientRect().bottom || 0);
+      offscreen = r.bottom <= visibleTop || r.top >= window.innerHeight;
+    }
     pinned.hidden = !(mobile.matches && offscreen);
   }
 

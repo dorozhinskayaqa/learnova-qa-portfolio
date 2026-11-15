@@ -8,15 +8,19 @@
 </head>
 <body data-platform="{{ sess.platform }}" data-tariff="{{ sess.tariff.id }}" {% block bodyattrs %}{% endblock %}>
   <header class="topbar">
-    <a href="/" class="logo">Learnova<span>demo</span></a>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a href="/" class="logo"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4h10v14h14v10H4Z" fill="currentColor"/><path d="M18 4h10v10H18Z" fill="currentColor"/></svg>Learnova<span>demo</span></a>
     <nav aria-label="Main">
-      <a href="/catalog/in-person">In-person</a>
-      <a href="/catalog/online">Online</a>
-      <a href="/wishlist">Wishlist</a>
+      <a href="/catalog/in-person" {% if request.path == '/catalog/in-person' %}aria-current="page"{% endif %}>In-person</a>
+      <a href="/catalog/online" {% if request.path == '/catalog/online' %}aria-current="page"{% endif %}>Online</a>
+      <a href="/wishlist" {% if request.path == '/wishlist' %}aria-current="page"{% endif %}>Wishlist</a>
     </nav>
   </header>
-  <main>{% block content %}{% endblock %}</main>
-  <footer class="footer" data-testid="footer">Learnova is a fictional platform built for a QA automation portfolio. No real data.</footer>
+  <main id="main-content" tabindex="-1">{% block content %}{% endblock %}</main>
+  <footer class="footer" data-testid="footer">
+    <div class="footer-top"><span class="footer-brand">Learnova.</span><p class="footer-tagline">Learning, put<br>into practice.</p></div>
+    <p class="footer-note">A fictional learning platform for a QA portfolio. Synthetic content. Demonstration purchases only.</p>
+  </footer>
   {% block after %}{% endblock %}
   <script src="/static/app.js"></script>
 </body>

@@ -2,12 +2,17 @@
 {% block title %}Checkout{% endblock %}
 {% block bodyattrs %}data-page="checkout"{% endblock %}
 {% block content %}
-<h1>Checkout</h1>
+<div class="breadcrumb"><a href="/catalog/in-person">← Keep exploring</a><span>/ Checkout</span></div>
+<div class="checkout-layout">
+<div class="checkout-intro"><span class="section-index">Your next step</span><h1>Checkout</h1><p>Make time for something new.<br>Review your selection and you're ready to go.</p><figure class="course-cover"><img src="/static/decision-map.svg" alt="" width="640" height="400"></figure></div>
 <section class="checkout" aria-label="Order summary">
+  <p class="eyebrow">Order summary</p>
   <p data-testid="checkout-item">{{ title }}</p>
   <p data-testid="checkout-line">{{ line }}</p>
   <p class="price" data-testid="checkout-total">Total: {{ total }}</p>
   <button type="button" class="btn btn-danger" data-variant="danger" data-action="pay">Pay</button>
   <p class="success" data-testid="order-success" hidden>Payment successful. Thank you!</p>
+  <p class="checkout-note">This is a demonstration purchase. No payment details are collected.</p>
 </section>
+</div>
 {% endblock %}
