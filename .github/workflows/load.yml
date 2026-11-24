@@ -7,8 +7,6 @@ on:
         type: choice
         options: [smoke, load, stress, spike, soak, breakpoint]
         default: load
-  schedule:
-    - cron: '17 2 * * *'
 permissions:
   contents: read
 concurrency:
